@@ -44,7 +44,6 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GH_PAT }}
-          repository: MapColonies/test-site
           branch: "auto-merge-e2e-${{ github.sha }}"
           base: master
           title: 'chore: auto-merge e2e test'
