@@ -31,9 +31,11 @@ jobs:
           repository: MapColonies/test-site
           token: ${{ secrets.GH_PAT }}
           ref: master
+          path: test-site
           persist-credentials: false
 
       - name: Create empty commit in test repo
+        working-directory: test-site
         run: |
           git config user.name "GitHub Actions Bot"
           git config user.email "actions@github.com"
@@ -44,7 +46,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.GH_PAT }}
-          repository: MapColonies/test-site
+          path: test-site
           branch: "auto-merge-e2e-${{ github.sha }}"
           base: master
           title: 'chore: auto-merge e2e test'
