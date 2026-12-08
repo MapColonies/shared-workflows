@@ -83,10 +83,10 @@ runs:
       run: |
         set -euo pipefail
         echo "Waiting for all checks on PR #${{ inputs.pr_number }} to complete"
-        # Checks of a just-opened PR take a few seconds to register; until then gh reports none and --watch exits 1.
+        # Checks of a just-opened PR take a few seconds to register; until then --watch exits 1.
         for _ in $(seq 12); do
-          out=$(gh pr checks "${{ inputs.pr_number }}" --repo "${{ inputs.repository }}" --json name 2>&1) && break
-          grep -q 'no checks reported' <<< "$out" || { echo "$out" >&2; exit 1; }
+          n=$(gh pr view "${{ inputs.pr_number }}" --repo "${{ inputs.repository }}" --json statusCheckRollup -q '.statusCheckRollup | length')
+          [ "$n" -gt 0 ] && break
           sleep 5
         done
         if gh pr checks "${{ inputs.pr_number }}" \
